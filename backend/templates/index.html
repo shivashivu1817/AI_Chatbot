@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+        button {
+            padding: 10px 20px;
+            background: green;
+            color: white;
+            border: none;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <h1>AI Chatbot Demo</h1>
+
+    <div id="chat-box"></div>
+
+    <input type="text" id="msg" placeholder="Type message">
+
+    <button onclick="sendMessage()">
+        Send
+    </button>
+
+</div>
+
+<script>
+
+async function sendMessage() {
+
+    let msg = document.getElementById("msg").value;
+
+    if(msg === "") {
+        return;
+    }
+
+    let chatBox = document.getElementById("chat-box");
+
+    chatBox.innerHTML += `
+        <div class="user">
+            <b>You:</b> ${msg}
+        </div>
+    `;
+
+    let response = await fetch(
+        `http://127.0.0.1:8000/chat?q=${msg}`
+    );
+
+    let data = await response.json();
+
+    chatBox.innerHTML += `
+        <div class="bot">
+            <b>AI:</b> ${data.response}
+        </div>
+    `;
+
+    document.getElementById("msg").value = "";
+
+    chatBox.scrollTop = chatBox.scrollHeight;
+}
+
+</script>
+
+</body>
+</html>
